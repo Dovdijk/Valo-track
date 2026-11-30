@@ -2,6 +2,30 @@
  "base": "https://github.com/Dovdijk/Valo-track/releases/download/clips/",
  "highlights": [
   {
+   "match": "a32d94f2-8e1a-4e93-b51c-0c7986260d3c",
+   "player": "marciebeur#euw",
+   "round": 5,
+   "kind": "Clutch 1v2",
+   "win": true,
+   "note": "gewonnen, zelf de spike geplant",
+   "kills": [
+    [
+     "b4gs",
+     "Vandal",
+     90.1
+    ],
+    [
+     "Space Cadet",
+     "Vandal",
+     116.1
+    ]
+   ],
+   "file": "Haven_R5_marciebeur_clutch.mp4",
+   "slomo": "Haven_R5_marciebeur_clutch_slomo.mp4",
+   "len": 59,
+   "thumb": "clips/thumbs/Haven_R5_marciebeur_clutch.jpg"
+  },
+  {
    "match": "cb367eba-6903-43f6-978a-fd3bfb041f64",
    "player": "marciebeur#euw",
    "round": 7,

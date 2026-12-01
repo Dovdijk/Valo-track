@@ -437,7 +437,7 @@ function render(){
   if(!canDD)TREND_DD=false;
   const sec=document.createElement('section');
   const tP=TREND_DD?DATA.players.filter(p=>p.key===DK||p.key===NK):act;
-  sec.innerHTML=`<h2>Vorm</h2><p class="lead">ACS per match, van oud naar nieuw. Beweeg over een punt voor de details${TREND_DD?'':'.'}${TREND_DD?', alleen potjes die jullie samen speelden.':''}</p><div class="panel">
+  sec.innerHTML=`<h2>Vorm</h2><p class="lead">KDA per match ((kills + assists) / deaths), van oud naar nieuw. Beweeg over een punt voor de details${TREND_DD?'':'.'}${TREND_DD?', alleen potjes die jullie samen speelden.':''}</p><div class="panel">
    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${[10,20,50,100].map(n=>`<button class="btn${n===TREND_N?' on':''}" data-tn="${n}" style="padding:6px 12px">${n}</button>`).join('')}
    ${canDD?`<button class="btn${TREND_DD?' on':''}" id="trDD" style="padding:6px 12px;margin-left:auto">Alleen Don vs Dennis</button>`:''}</div>
    <div id="trSum"></div>
@@ -451,23 +451,23 @@ function render(){
     if(TREND_DD){
       const ms=DATA.shared.filter(x=>x.rows[DK]&&x.rows[NK]&&baseFilter(x.rows[DK])).slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,TREND_N).reverse();
       series=tP.map(p=>({p,r:ms.map(x=>x.rows[p.key])}));maxLen=ms.length;
-      const ac=r=>r.acs_sum/r.rounds,d=ms.filter(x=>ac(x.rows[DK])>ac(x.rows[NK])).length,e=ms.filter(x=>ac(x.rows[NK])>ac(x.rows[DK])).length;
+      const ac=r=>(r.k+r.a)/Math.max(r.d,1),d=ms.filter(x=>ac(x.rows[DK])>ac(x.rows[NK])).length,e=ms.filter(x=>ac(x.rows[NK])>ac(x.rows[DK])).length;
       const P=tP.find(p=>p.key===DK),Q=tP.find(p=>p.key===NK);
-      sec.querySelector('#trSum').innerHTML=`<div style="display:flex;justify-content:space-between;font:800 20px/1.2 var(--fd,Inter)"><span style="color:${P.color}">Don ${d}</span><span style="color:${Q.color}">${e} Dennis</span></div><div style="font:600 12px Inter;color:#8696a7;margin:2px 0 8px">keer hoger geëindigd in de laatste ${ms.length} potjes samen</div>`;
+      sec.querySelector('#trSum').innerHTML=`<div style="display:flex;justify-content:space-between;font:800 20px/1.2 var(--fd,Inter)"><span style="color:${P.color}">Don ${d}</span><span style="color:${Q.color}">${e} Dennis</span></div><div style="font:600 12px Inter;color:#8696a7;margin:2px 0 8px">keer een betere KDA in de laatste ${ms.length} potjes samen</div>`;
     }else{
       series=act.map(p=>{const n0=N;N=0;const all=rowsFor(p);N=n0;return {p,r:all.slice(0,TREND_N).reverse()}});
       maxLen=Math.max(...series.map(s=>s.r.length));
     }
-    const vals=series.flatMap(s=>s.r.map(r=>r.acs_sum/r.rounds)),top=Math.ceil(Math.max(...vals,300)/50)*50;
+    const KV=r=>(r.k+r.a)/Math.max(r.d,1),vals=series.flatMap(s=>s.r.map(KV)),top=Math.max(3,Math.ceil(Math.max(...vals)));
     const vw=box.clientWidth||1000,STEP=Math.max(34,(vw-30)/Math.max(maxLen-1,1)),W=Math.max(vw,(maxLen-1)*STEP+30);
     const x0=14,y0=260,y1=20,X=i=>x0+(maxLen<2?0.5*(W-30):i*STEP),Y=v=>y0-v/top*(y0-y1);
     svg.setAttribute('width',W);svg.setAttribute('viewBox',`0 0 ${W} 300`);ys.setAttribute('viewBox','0 0 46 300');
     let g='',gy='';
-    for(let v=0;v<=top;v+=100){g+=`<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2b38"/>`;gy+=`<text x="38" y="${Y(v)+4}" fill="#8696a7" font-size="12" text-anchor="end">${v}</text>`}
+    for(let v=0;v<=top;v+=1){g+=`<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2b38"/>`;gy+=`<text x="38" y="${Y(v)+4}" fill="#8696a7" font-size="12" text-anchor="end">${v}</text>`}
     series.forEach(({p,r})=>{
-      const off=maxLen-r.length, pts=r.map((m,i)=>[X(i+off),Y(m.acs_sum/m.rounds),m]);
+      const off=maxLen-r.length, pts=r.map((m,i)=>[X(i+off),Y(KV(m)),m]);
       g+=`<polyline points="${pts.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="${p.color}" stroke-width="2.5" opacity=".9"/>`;
-      pts.forEach(([x,y,m])=>g+=`<circle class="tp" cx="${x}" cy="${y}" r="5" fill="${m.result==='W'?p.color:'#0b1118'}" stroke="${p.color}" stroke-width="2" data-h="<b style='color:${p.color}'>${p.name}</b><br>${new Date(m.date).toLocaleDateString('nl-NL')} · ${m.map} · ${m.agent}<br>${m.result==='W'?'Gewonnen':m.result==='L'?'Verloren':'Gelijk'} ${m.score} · ${m.k}/${m.d}/${m.a} · ACS ${Math.round(m.acs_sum/m.rounds)}"/>`);
+      pts.forEach(([x,y,m])=>g+=`<circle class="tp" cx="${x}" cy="${y}" r="5" fill="${m.result==='W'?p.color:'#0b1118'}" stroke="${p.color}" stroke-width="2" data-h="<b style='color:${p.color}'>${p.name}</b><br>${new Date(m.date).toLocaleDateString('nl-NL')} · ${m.map} · ${m.agent}<br>${m.result==='W'?'Gewonnen':m.result==='L'?'Verloren':'Gelijk'} ${m.score} · ${m.k}/${m.d}/${m.a} · KDA ${KV(m).toFixed(2)} · ACS ${Math.round(m.acs_sum/m.rounds)}"/>`);
     });
     svg.innerHTML=g;ys.innerHTML=gy;
     svg.querySelectorAll('.tp').forEach(c=>bindTip(c,c.dataset.h));

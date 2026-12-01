@@ -2,6 +2,57 @@
  "base": "https://github.com/Dovdijk/Valo-track/releases/download/clips/",
  "highlights": [
   {
+   "match": "ae597e90-bc4f-4ee8-bcf4-fb4b2321b88f",
+   "player": "marciebeur#euw",
+   "round": 11,
+   "kind": "Clutch 1v2",
+   "win": true,
+   "note": "gewonnen, de spike ging af",
+   "kills": [
+    [
+     "DarkGianno",
+     "Phantom",
+     95.3
+    ]
+   ],
+   "file": "Abyss_R11_marciebeur_clutch.mp4",
+   "slomo": "Abyss_R11_marciebeur_clutch_slomo.mp4",
+   "len": 34,
+   "thumb": "clips/thumbs/Abyss_R11_marciebeur_clutch.jpg"
+  },
+  {
+   "match": "30580ba8-d322-4516-93a7-20aae8f8ff54",
+   "player": "marciebeur#euw",
+   "round": 10,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "gewonnen",
+   "kills": [
+    [
+     "I Miss Him",
+     "Vandal",
+     69.7
+    ]
+   ],
+   "file": "Sunset_R10_marciebeur_clutch.mp4",
+   "slomo": "Sunset_R10_marciebeur_clutch_slomo.mp4",
+   "len": 15,
+   "thumb": "clips/thumbs/Sunset_R10_marciebeur_clutch.jpg"
+  },
+  {
+   "match": "61c3e7ee-5e2e-4153-a7ad-88a7fe63d60b",
+   "player": "marciebeur#euw",
+   "round": 6,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "spike gedefused terwijl de laatste tegenstander nog leefde",
+   "kills": [],
+   "file": "Lotus_R6_marciebeur_clutch.mp4",
+   "slomo": "Lotus_R6_marciebeur_clutch_slomo.mp4",
+   "len": 28,
+   "thumb": "clips/thumbs/Lotus_R6_marciebeur_clutch.jpg"
+  },
+  {
    "match": "a32d94f2-8e1a-4e93-b51c-0c7986260d3c",
    "player": "marciebeur#euw",
    "round": 5,

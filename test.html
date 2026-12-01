@@ -313,7 +313,7 @@ const $=s=>document.querySelector(s);
 const tip=$('#tip');
 function bindTip(el,html){el.addEventListener('mousemove',e=>{tip.innerHTML=html;tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-260)+'px';tip.style.top=(e.clientY+14)+'px'});el.addEventListener('mouseleave',()=>tip.style.display='none')}
 const fmt={pct:v=>isFinite(v)?Math.round(v*100)+'%':'–',f2:v=>isFinite(v)?v.toFixed(2):'–',f1:v=>isFinite(v)?v.toFixed(1):'–',f0:v=>isFinite(v)?Math.round(v):'–',int:v=>v};
-let TREND_N=10;
+let TREND_N=10,TREND_DD=false;
 let DATA=null, N=10, TOG='all', SEL=null, MODE='', SEASON='', MAP='';
 const opts=(el,list,label,cur)=>{el.innerHTML=`<option value="">${label}</option>`+list.map(v=>`<option ${v===cur?'selected':''}>${v}</option>`).join('')};
 function initFilters(){
@@ -432,25 +432,51 @@ function render(){
   if(!act.length){if(PAGE!=='overzicht')app.insertAdjacentHTML('beforeend','<div class="panel empty"><b>Geen matches</b>Er zijn geen matches binnen deze filters.</div>');return}
   if(PAGE==='overzicht'){
   // trend
+  const DK='marciebeur#euw',NK='dennisvg#3745';
+  const canDD=SEL.has(DK)&&SEL.has(NK)&&DATA.shared&&DATA.shared.length;
+  if(!canDD)TREND_DD=false;
   const sec=document.createElement('section');
-  sec.innerHTML=`<h2>Vorm</h2><p class="lead">ACS per match, van oud naar nieuw. Beweeg over een punt voor de details.</p><div class="panel"><div class="trendN" style="display:flex;gap:6px;margin-bottom:10px">${[10,20,50,100].map(n=>`<button class="btn${n===TREND_N?' on':''}" data-tn="${n}" style="padding:6px 12px">${n}</button>`).join('')}</div><svg id="trend" viewBox="0 0 1120 300" width="100%"></svg><div class="legend">${act.map(p=>`<span><i class="dot" style="background:${p.color}"></i>${p.name}</span>`).join('')}</div></div>`;
+  const tP=TREND_DD?DATA.players.filter(p=>p.key===DK||p.key===NK):act;
+  sec.innerHTML=`<h2>Vorm</h2><p class="lead">ACS per match, van oud naar nieuw. Beweeg over een punt voor de details${TREND_DD?'':'.'}${TREND_DD?', alleen potjes die jullie samen speelden.':''}</p><div class="panel">
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${[10,20,50,100].map(n=>`<button class="btn${n===TREND_N?' on':''}" data-tn="${n}" style="padding:6px 12px">${n}</button>`).join('')}
+   ${canDD?`<button class="btn${TREND_DD?' on':''}" id="trDD" style="padding:6px 12px;margin-left:auto">Alleen Don vs Dennis</button>`:''}</div>
+   <div id="trSum"></div>
+   <div style="display:flex"><svg id="trY" width="46" height="300" style="flex:none"></svg><div id="trBox" style="overflow-x:auto;flex:1;scrollbar-width:none"><svg id="trend" height="300"></svg></div></div>
+   <input type="range" id="trSl" min="0" max="1000" value="1000" style="width:100%;margin-top:8px;accent-color:#ff4655;display:none">
+   <div class="legend">${tP.map(p=>`<span><i class="dot" style="background:${p.color}"></i>${p.name}</span>`).join('')}<span style="margin-left:auto">gevuld = gewonnen · leeg = verloren</span></div></div>`;
   app.appendChild(sec);
   (function(){
-    const svg=$('#trend'),x0=50,x1=1100,y0=260,y1=20;
-    const series=act.map(p=>{const n0=N;N=0;const all=rowsFor(p);N=n0;return {p,r:all.slice(0,TREND_N).reverse()}});
-    const maxLen=Math.max(...series.map(s=>s.r.length)), vals=series.flatMap(s=>s.r.map(r=>r.acs_sum/r.rounds));
-    const top=Math.ceil(Math.max(...vals,300)/50)*50;
-    const X=i=>x0+(maxLen<2?0.5:i/(maxLen-1))*(x1-x0), Y=v=>y0-v/top*(y0-y1);
-    let g='';
-    for(let v=0;v<=top;v+=100)g+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2b38"/><text x="${x0-8}" y="${Y(v)+4}" fill="#8696a7" font-size="12" text-anchor="end">${v}</text>`;
+    const box=sec.querySelector('#trBox'),svg=sec.querySelector('#trend'),ys=sec.querySelector('#trY'),sl=sec.querySelector('#trSl');
+    let series,maxLen;
+    if(TREND_DD){
+      const ms=DATA.shared.filter(x=>x.rows[DK]&&x.rows[NK]&&baseFilter(x.rows[DK])).slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,TREND_N).reverse();
+      series=tP.map(p=>({p,r:ms.map(x=>x.rows[p.key])}));maxLen=ms.length;
+      const ac=r=>r.acs_sum/r.rounds,d=ms.filter(x=>ac(x.rows[DK])>ac(x.rows[NK])).length,e=ms.filter(x=>ac(x.rows[NK])>ac(x.rows[DK])).length;
+      const P=tP.find(p=>p.key===DK),Q=tP.find(p=>p.key===NK);
+      sec.querySelector('#trSum').innerHTML=`<div style="display:flex;justify-content:space-between;font:800 20px/1.2 var(--fd,Inter)"><span style="color:${P.color}">Don ${d}</span><span style="color:${Q.color}">${e} Dennis</span></div><div style="font:600 12px Inter;color:#8696a7;margin:2px 0 8px">keer hoger geëindigd in de laatste ${ms.length} potjes samen</div>`;
+    }else{
+      series=act.map(p=>{const n0=N;N=0;const all=rowsFor(p);N=n0;return {p,r:all.slice(0,TREND_N).reverse()}});
+      maxLen=Math.max(...series.map(s=>s.r.length));
+    }
+    const vals=series.flatMap(s=>s.r.map(r=>r.acs_sum/r.rounds)),top=Math.ceil(Math.max(...vals,300)/50)*50;
+    const vw=box.clientWidth||1000,STEP=Math.max(34,(vw-30)/Math.max(maxLen-1,1)),W=Math.max(vw,(maxLen-1)*STEP+30);
+    const x0=14,y0=260,y1=20,X=i=>x0+(maxLen<2?0.5*(W-30):i*STEP),Y=v=>y0-v/top*(y0-y1);
+    svg.setAttribute('width',W);svg.setAttribute('viewBox',`0 0 ${W} 300`);ys.setAttribute('viewBox','0 0 46 300');
+    let g='',gy='';
+    for(let v=0;v<=top;v+=100){g+=`<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2b38"/>`;gy+=`<text x="38" y="${Y(v)+4}" fill="#8696a7" font-size="12" text-anchor="end">${v}</text>`}
     series.forEach(({p,r})=>{
       const off=maxLen-r.length, pts=r.map((m,i)=>[X(i+off),Y(m.acs_sum/m.rounds),m]);
-      g+=`<polyline points="${pts.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="${p.color}" stroke-width="${maxLen>60?1.5:2.5}" opacity=".9"/>`;
-      pts.forEach(([x,y,m])=>g+=`<circle class="tp" cx="${x}" cy="${y}" r="${maxLen>60?2.5:maxLen>25?3.5:5}" fill="${m.result==='W'?p.color:'#0b1118'}" stroke="${p.color}" stroke-width="2" data-h="<b style='color:${p.color}'>${p.name}</b><br>${new Date(m.date).toLocaleDateString('nl-NL')} · ${m.map} · ${m.agent}<br>${m.result==='W'?'Gewonnen':m.result==='L'?'Verloren':'Gelijk'} ${m.score} · ${m.k}/${m.d}/${m.a} · ACS ${Math.round(m.acs_sum/m.rounds)}"/>`);
+      g+=`<polyline points="${pts.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="${p.color}" stroke-width="2.5" opacity=".9"/>`;
+      pts.forEach(([x,y,m])=>g+=`<circle class="tp" cx="${x}" cy="${y}" r="5" fill="${m.result==='W'?p.color:'#0b1118'}" stroke="${p.color}" stroke-width="2" data-h="<b style='color:${p.color}'>${p.name}</b><br>${new Date(m.date).toLocaleDateString('nl-NL')} · ${m.map} · ${m.agent}<br>${m.result==='W'?'Gewonnen':m.result==='L'?'Verloren':'Gelijk'} ${m.score} · ${m.k}/${m.d}/${m.a} · ACS ${Math.round(m.acs_sum/m.rounds)}"/>`);
     });
-    svg.innerHTML=g+`<text x="${x1}" y="${y0+28}" fill="#8696a7" font-size="12" text-anchor="end">gevuld = gewonnen · leeg = verloren</text>`;
+    svg.innerHTML=g;ys.innerHTML=gy;
     svg.querySelectorAll('.tp').forEach(c=>bindTip(c,c.dataset.h));
+    const over=()=>box.scrollWidth-box.clientWidth;
+    if(over()>2){sl.style.display='block';box.scrollLeft=over();
+      sl.oninput=()=>{box.scrollLeft=sl.value/1000*over()};
+      box.onscroll=()=>{sl.value=over()?box.scrollLeft/over()*1000:1000}}
     sec.querySelectorAll('[data-tn]').forEach(b=>b.onclick=()=>{TREND_N=+b.dataset.tn;const y=scrollY;render();scrollTo(0,y)});
+    const dd=sec.querySelector('#trDD');if(dd)dd.onclick=()=>{TREND_DD=!TREND_DD;const y=scrollY;render();scrollTo(0,y)};
   })();
 
 

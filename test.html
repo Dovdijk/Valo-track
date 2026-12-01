@@ -391,6 +391,44 @@ function buildNav(){
   $('#bMore').onclick=e=>{e.preventDefault();document.body.classList.toggle('sheet-more');document.body.classList.remove('sheet-filter')};
   $('#mGloss').onclick=e=>{e.preventDefault();closeSheets();openGloss()};
 }
+function h2hData(){
+  const D='marciebeur#euw',N='dennisvg#3745',pl=k=>DATA.players.find(p=>p.key===k);
+  const ms=DATA.shared.filter(x=>x.rows[D]&&x.rows[N]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).map(x=>{
+    const a=x.rows[D].acs_sum/x.rows[D].rounds,b=x.rows[N].acs_sum/x.rows[N].rounds;return {m:x.match,map:x.map,date:x.date,res:x.rows[D].result,a,b}});
+  const win=n=>{const s=ms.slice(0,n);return {n:s.length,d:s.filter(x=>x.a>x.b).length,e:s.filter(x=>x.b>x.a).length,da:s.reduce((t,x)=>t+x.a,0)/(s.length||1),db:s.reduce((t,x)=>t+x.b,0)/(s.length||1)}};
+  return {ms,win,P:{...pl(D),name:'Don'},Q:{...pl(N),name:'Dennis'},W:[10,20,50,100]};
+}
+function h2hOptions(){
+  const H=h2hData(),{P,Q}=H,wrap=document.createElement('section');
+  const tag=t=>`<div style="font:700 11px/1 var(--fd,Inter);letter-spacing:.12em;color:#8696a7;margin:22px 0 8px">${t}</div>`;
+  // A: tug bars
+  const A=H.W.map(n=>{const w=H.win(n),t=w.d+w.e||1;return `<div style="display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;margin:10px 0">
+    <div style="color:#8696a7;font-size:13px">Laatste ${n}${w.n<n?` <span style="opacity:.6">(${w.n})</span>`:''}</div>
+    <div><div style="display:flex;height:30px;border-radius:8px;overflow:hidden;font:700 13px/30px Inter">
+      <div style="width:${w.d/t*100}%;background:${P.color};color:#0b1118;padding-left:10px;white-space:nowrap">${w.d}</div>
+      <div style="width:${w.e/t*100}%;background:${Q.color};color:#0b1118;text-align:right;padding-right:10px;white-space:nowrap">${w.e}</div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#8696a7;margin-top:4px"><span>gem. ACS ${Math.round(w.da)}</span><span>gem. ACS ${Math.round(w.db)}</span></div></div></div>`}).join('');
+  // B: grouped bars avg ACS
+  const top=Math.ceil(Math.max(...H.W.flatMap(n=>{const w=H.win(n);return [w.da,w.db]}))/50)*50;
+  const B=`<svg viewBox="0 0 640 240" width="100%" style="max-width:720px;display:block;margin:0 auto">${H.W.map((n,i)=>{const w=H.win(n),x=40+i*150,h=v=>v/top*170,lead=w.d>w.e?P:w.e>w.d?Q:null;
+    return `<rect x="${x}" y="${200-h(w.da)}" width="44" height="${h(w.da)}" rx="5" fill="${P.color}"/><text x="${x+22}" y="${194-h(w.da)}" fill="#e8eef5" font-size="13" font-weight="700" text-anchor="middle">${Math.round(w.da)}</text>
+    <rect x="${x+50}" y="${200-h(w.db)}" width="44" height="${h(w.db)}" rx="5" fill="${Q.color}"/><text x="${x+72}" y="${194-h(w.db)}" fill="#e8eef5" font-size="13" font-weight="700" text-anchor="middle">${Math.round(w.db)}</text>
+    <text x="${x+47}" y="220" fill="#8696a7" font-size="12" text-anchor="middle">Laatste ${n}</text>
+    <text x="${x+47}" y="236" fill="${lead?lead.color:'#8696a7'}" font-size="12" font-weight="700" text-anchor="middle">${w.d} – ${w.e}</text>`}).join('')}</svg>`;
+  // C: chips + per-match diff bars
+  const C=`<div class="h2hC"><div style="display:flex;gap:6px;margin-bottom:10px">${H.W.map((n,i)=>`<button class="btn h2hc${i?'':' on'}" data-n="${n}" style="padding:6px 12px">${n}</button>`).join('')}</div><div class="h2hCbody"></div></div>`;
+  wrap.innerHTML=`<h2>Wie eindigde hoger?</h2><p class="lead">Jij tegen Dennis in potjes die jullie samen speelden, op basis van ACS. Kies hieronder het ontwerp dat je het mooist vindt.</p>
+    <div class="panel">${tag('OPTIE A · TOUWTREKKEN')}${A}</div>
+    <div class="panel" style="margin-top:12px">${tag('OPTIE B · STAAFDIAGRAM GEM. ACS')}${B}<div class="legend"><span><i class="dot" style="background:${P.color}"></i>${P.name}</span> <span><i class="dot" style="background:${Q.color}"></i>${Q.name}</span> · onder de staven: aantal keer hoger geëindigd</div></div>
+    <div class="panel" style="margin-top:12px">${tag('OPTIE C · PER POTJE')}${C}</div>`;
+  const drawC=n=>{const w=H.win(n),s=H.ms.slice(0,n).reverse(),mx=Math.max(...s.map(x=>Math.abs(x.a-x.b)),50),bw=1080/s.length;
+    wrap.querySelector('.h2hCbody').innerHTML=`<div style="display:flex;justify-content:space-between;font:800 22px/1 Inter;margin-bottom:6px"><span style="color:${P.color}">${P.name} ${w.d}</span><span style="color:${Q.color}">${w.e} ${Q.name}</span></div>
+     <svg viewBox="0 0 1100 200" width="100%"><line x1="10" x2="1090" y1="100" y2="100" stroke="#2a3644"/>${s.map((x,i)=>{const d=x.a-x.b,h=Math.abs(d)/mx*80;return `<rect class="tp" x="${10+i*bw+bw*.15}" y="${d>0?100-h:100}" width="${bw*.7}" height="${Math.max(h,1)}" rx="2" fill="${d>0?P.color:Q.color}" data-h="${x.map} · ${new Date(x.date).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}<br>${P.name} ${Math.round(x.a)} · ${Q.name} ${Math.round(x.b)}"/>`}).join('')}
+     <text x="10" y="14" fill="#8696a7" font-size="13">${P.name} hoger ↑</text><text x="10" y="196" fill="#8696a7" font-size="13">${Q.name} hoger ↓</text><text x="1090" y="196" fill="#8696a7" font-size="13" text-anchor="end">oud → nieuw</text></svg>`;
+    wrap.querySelectorAll('.h2hCbody .tp').forEach(c=>bindTip(c,c.dataset.h))};
+  setTimeout(()=>{drawC(10);wrap.querySelectorAll('.h2hc').forEach(b=>b.onclick=()=>{wrap.querySelectorAll('.h2hc').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawC(+b.dataset.n)})});
+  return wrap;
+}
 function render(){
   buildNav();
   if(CUR){document.body.classList.add('inmatch');return renderMatch(CUR)}
@@ -425,6 +463,7 @@ function render(){
       </div>`);
     });
     app.appendChild(cards);
+    if(DATA.shared&&DATA.shared.length)app.appendChild(h2hOptions());
   
   }
   if(PAGE==='rank'){renderRank(app,P);return}

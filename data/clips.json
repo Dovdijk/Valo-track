@@ -2,6 +2,150 @@
  "base": "https://github.com/Dovdijk/Valo-track/releases/download/clips/",
  "highlights": [
   {
+   "match": "9c34b7e0-9493-440c-b8e8-53cec8153603",
+   "player": "dennisvg#3745",
+   "round": 5,
+   "kind": "Clutch 1v2",
+   "win": true,
+   "note": "gewonnen",
+   "kills": [
+    [
+     "HangingAround",
+     "Phantom",
+     86.6
+    ],
+    [
+     "MarBraah1000",
+     "Phantom",
+     93.8
+    ]
+   ],
+   "file": "Summit2_R5_dennis_clutch.mp4",
+   "slomo": "Summit2_R5_dennis_clutch_slomo.mp4",
+   "len": 17,
+   "thumb": "clips/thumbs/Summit2_R5_dennis_clutch.jpg"
+  },
+  {
+   "match": "9c34b7e0-9493-440c-b8e8-53cec8153603",
+   "player": "marciebeur#euw",
+   "round": 6,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "gewonnen",
+   "kills": [
+    [
+     "2Fast4You",
+     "Odin",
+     59.2
+    ]
+   ],
+   "file": "Summit2_R6_marciebeur_clutch.mp4",
+   "slomo": "Summit2_R6_marciebeur_clutch_slomo.mp4",
+   "len": 14,
+   "thumb": "clips/thumbs/Summit2_R6_marciebeur_clutch.jpg"
+  },
+  {
+   "match": "2bac93f5-61ad-42a7-a4df-0af9c194f5a0",
+   "player": "marciebeur#euw",
+   "round": 1,
+   "kind": "ACE",
+   "win": true,
+   "note": "pistolronde, 5 kills met de Ghost en een 1v3 clutch",
+   "kills": [
+    [
+     "silaaa",
+     "Ghost",
+     13.8
+    ],
+    [
+     "aiai",
+     "Ghost",
+     32.2
+    ],
+    [
+     "imkabuto",
+     "Ghost",
+     60.0
+    ],
+    [
+     "Vaatwasser",
+     "Ghost",
+     68.5
+    ],
+    [
+     "scarfacee",
+     "Ghost",
+     94.0
+    ]
+   ],
+   "file": "Lotus_R1_marciebeur_ace.mp4",
+   "slomo": "Lotus_R1_marciebeur_ace_slomo.mp4",
+   "len": 86,
+   "thumb": "clips/thumbs/Lotus_R1_marciebeur_ace.jpg"
+  },
+  {
+   "match": "a21d5cf4-7e12-4b0f-a435-987d6d9a9bba",
+   "player": "marciebeur#euw",
+   "round": 12,
+   "kind": "Clutch 1v2",
+   "win": true,
+   "note": "gewonnen",
+   "kills": [
+    [
+     "dainty eboy uwu",
+     "Phantom",
+     68.7
+    ],
+    [
+     "Hope",
+     "Phantom",
+     69.9
+    ]
+   ],
+   "file": "Summit_R12_marciebeur_clutch.mp4",
+   "slomo": "Summit_R12_marciebeur_clutch_slomo.mp4",
+   "len": 20,
+   "thumb": "clips/thumbs/Summit_R12_marciebeur_clutch.jpg"
+  },
+  {
+   "match": "a21d5cf4-7e12-4b0f-a435-987d6d9a9bba",
+   "player": "marciebeur#euw",
+   "round": 6,
+   "kind": "Clutch 1v2",
+   "win": true,
+   "note": "gewonnen, de laatste ging dood door de spike (jij ook)",
+   "kills": [
+    [
+     "uruma",
+     "Phantom",
+     52.5
+    ]
+   ],
+   "file": "Summit_R6_marciebeur_clutch.mp4",
+   "slomo": "Summit_R6_marciebeur_clutch_slomo.mp4",
+   "len": 30,
+   "thumb": "clips/thumbs/Summit_R6_marciebeur_clutch.jpg"
+  },
+  {
+   "match": "c1f58663-0a4e-4235-b557-82df0354a547",
+   "player": "marciebeur#euw",
+   "round": 3,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "gewonnen",
+   "kills": [
+    [
+     "OO7",
+     "Phantom",
+     46.3
+    ]
+   ],
+   "file": "Corrode_R3_marciebeur_clutch.mp4",
+   "slomo": "Corrode_R3_marciebeur_clutch_slomo.mp4",
+   "len": 18,
+   "thumb": "clips/thumbs/Corrode_R3_marciebeur_clutch.jpg"
+  },
+  {
    "match": "ae597e90-bc4f-4ee8-bcf4-fb4b2321b88f",
    "player": "marciebeur#euw",
    "round": 11,

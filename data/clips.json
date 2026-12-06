@@ -2,6 +2,63 @@
  "base": "https://github.com/Dovdijk/Valo-track/releases/download/clips/",
  "highlights": [
   {
+   "match": "ba4a51e9-1d37-4bc7-b6a3-c6067082a310",
+   "player": "marciebeur#euw",
+   "round": 24,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "laatste ronde, wint de match 13-11",
+   "kills": [
+    [
+     "Ciara",
+     "Phantom",
+     50.0
+    ]
+   ],
+   "file": "Corrode4_R24_marciebeur_clutch.mp4",
+   "slomo": "Corrode4_R24_marciebeur_clutch_slomo.mp4",
+   "len": 22,
+   "thumb": "clips/thumbs/Corrode4_R24_marciebeur_clutch.jpg"
+  },
+  {
+   "match": "ba4a51e9-1d37-4bc7-b6a3-c6067082a310",
+   "player": "marciebeur#euw",
+   "round": 11,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "gewonnen, daarna de spike gedefused",
+   "kills": [
+    [
+     "ChooChooTrain",
+     "Phantom",
+     57.8
+    ]
+   ],
+   "file": "Corrode4_R11_marciebeur_clutch.mp4",
+   "slomo": "Corrode4_R11_marciebeur_clutch_slomo.mp4",
+   "len": 16,
+   "thumb": "clips/thumbs/Corrode4_R11_marciebeur_clutch.jpg"
+  },
+  {
+   "match": "52d02c46-d348-4499-9b37-27d12e48a85a",
+   "player": "marciebeur#euw",
+   "round": 9,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "gewonnen",
+   "kills": [
+    [
+     "Sabbriel97",
+     "Phantom",
+     66.9
+    ]
+   ],
+   "file": "Corrode3_R9_marciebeur_clutch.mp4",
+   "slomo": "Corrode3_R9_marciebeur_clutch_slomo.mp4",
+   "len": 29,
+   "thumb": "clips/thumbs/Corrode3_R9_marciebeur_clutch.jpg"
+  },
+  {
    "match": "9c34b7e0-9493-440c-b8e8-53cec8153603",
    "player": "dennisvg#3745",
    "round": 5,

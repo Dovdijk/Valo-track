@@ -2,6 +2,165 @@
  "base": "https://github.com/Dovdijk/Valo-track/releases/download/clips/",
  "highlights": [
   {
+   "match": "b8f5ff5d-3853-42c3-a8c3-052edbc010d7",
+   "player": "dennisvg#3745",
+   "round": 11,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "gewonnen met nog 5 HP, daarna de spike gedefused",
+   "kills": [
+    [
+     "sp icyy",
+     "Marshal",
+     46.4
+    ],
+    [
+     "sp icyy",
+     "Stinger",
+     55.4
+    ],
+    [
+     "Chris Stassy",
+     "Phantom",
+     101.5
+    ]
+   ],
+   "file": "Haven9_R11_dennis_clutch.mp4",
+   "slomo": "Haven9_R11_dennis_clutch_slomo.mp4",
+   "len": 28,
+   "thumb": "clips/thumbs/Haven9_R11_dennis_clutch.jpg"
+  },
+  {
+   "match": "e3ade75d-3613-4056-9a07-43d8c01ded68",
+   "player": "dennisvg#3745",
+   "round": 14,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "gewonnen",
+   "kills": [
+    [
+     "car inpestilence",
+     "Marshal",
+     34.0
+    ],
+    [
+     "Skyligne75",
+     "Ares",
+     67.1
+    ]
+   ],
+   "file": "Haven12_R14_dennis_clutch.mp4",
+   "slomo": "Haven12_R14_dennis_clutch_slomo.mp4",
+   "len": 18,
+   "thumb": "clips/thumbs/Haven12_R14_dennis_clutch.jpg"
+  },
+  {
+   "match": "e3ade75d-3613-4056-9a07-43d8c01ded68",
+   "player": "dennisvg#3745",
+   "round": 16,
+   "kind": "Clutch 1v2",
+   "win": true,
+   "note": "gewonnen",
+   "kills": [
+    [
+     "Angélina ILoveU",
+     "Phantom",
+     66.2
+    ],
+    [
+     "Skyligne75",
+     "Phantom",
+     71.1
+    ]
+   ],
+   "file": "Haven12_R16_dennis_clutch.mp4",
+   "slomo": "Haven12_R16_dennis_clutch_slomo.mp4",
+   "len": 19,
+   "thumb": "clips/thumbs/Haven12_R16_dennis_clutch.jpg"
+  },
+  {
+   "match": "4330bff4-076d-413a-9576-07ce131dfb76",
+   "player": "dennisvg#3745",
+   "round": 12,
+   "kind": "Clutch 1v3",
+   "win": true,
+   "note": "4 kills, daarna de spike gedefused",
+   "kills": [
+    [
+     "GibsiBanana",
+     "Phantom",
+     27.8
+    ],
+    [
+     "tarayicixc",
+     "Phantom",
+     46.3
+    ],
+    [
+     "VanessaFxx",
+     "Phantom",
+     57.6
+    ],
+    [
+     "Devvv42",
+     "Phantom",
+     61.6
+    ]
+   ],
+   "file": "Abyss13_R12_dennis_clutch.mp4",
+   "slomo": null,
+   "len": 29,
+   "thumb": "clips/thumbs/Abyss13_R12_dennis_clutch.jpg"
+  },
+  {
+   "match": "9ab55b48-d4d6-4871-91fc-ffd2cde42357",
+   "player": "dennisvg#3745",
+   "round": 16,
+   "kind": "Clutch 1v2",
+   "win": true,
+   "note": "gewonnen, daarna de spike gedefused",
+   "kills": [
+    [
+     "KC 凍った",
+     "Phantom",
+     56.5
+    ]
+   ],
+   "file": "Corrode13_R16_dennis_clutch.mp4",
+   "slomo": null,
+   "len": 18,
+   "thumb": "clips/thumbs/Corrode13_R16_dennis_clutch.jpg"
+  },
+  {
+   "match": "cb566fdf-cb14-4e97-adeb-f8223f81a7ce",
+   "player": "dennisvg#3745",
+   "round": 8,
+   "kind": "Clutch 1v1",
+   "win": true,
+   "note": "3 kills, daarna de spike gedefused",
+   "kills": [
+    [
+     "The Wrathful",
+     "Phantom",
+     19.3
+    ],
+    [
+     "pietieboy05",
+     "Phantom",
+     25.9
+    ],
+    [
+     "Devdan",
+     "Phantom",
+     49.8
+    ]
+   ],
+   "file": "Haven13_R8_dennis_clutch.mp4",
+   "slomo": "Haven13_R8_dennis_clutch_slomo.mp4",
+   "len": 18,
+   "thumb": "clips/thumbs/Haven13_R8_dennis_clutch.jpg"
+  },
+  {
    "match": "ba4a51e9-1d37-4bc7-b6a3-c6067082a310",
    "player": "marciebeur#euw",
    "round": 24,
